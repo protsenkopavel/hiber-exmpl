@@ -8,13 +8,7 @@ void main() {
     try (var sessionFactory = cfg.buildSessionFactory(); var session = sessionFactory.openSession()) {
         session.beginTransaction();
 
-        session.persist(User.builder()
-                .username("admin")
-                .firstName("admin")
-                .lastName("admin")
-                .birthDate(LocalDate.now())
-                .age(23)
-                .build());
+        session.persist();
 
         session.getTransaction().commit();
     }
