@@ -1,9 +1,7 @@
 package entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import converter.BirthdayConverter;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -22,7 +20,10 @@ public class User {
     private String username;
     private String firstName;
     private String lastName;
+    @Convert(converter = BirthdayConverter.class)
     @Column(name = "birth_date")
-    private LocalDate birthDate;
+    private Birthday birthDate;
     private Integer age;
+    @Enumerated(EnumType.STRING)
+    private Role role;
 }

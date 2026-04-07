@@ -1,3 +1,5 @@
+import entity.Birthday;
+import entity.Role;
 import entity.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Table;
@@ -21,7 +23,8 @@ class MainTest {
                 .username("admin")
                 .firstName("admin")
                 .lastName("admin")
-                .birthDate(LocalDate.now())
+                .role(Role.USER)
+                .birthDate(new Birthday(LocalDate.now()))
                 .age(23)
                 .build();
 
